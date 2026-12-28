@@ -32,10 +32,17 @@
         Skip to content
     </a>
 
-    <x-header />
+    {{--
+        A page can light its own content from behind. That light stays below
+        everything in here, and is cut off at the edges of the page so
+        it never adds any room to scroll.
+    --}}
+    <div class="isolate flex flex-1 flex-col overflow-clip">
+        <x-header />
 
-    <main id="main" class="relative z-10 grid flex-1 px-8 pb-16">{{ $slot }}</main>
+        <main id="main" class="relative grid flex-1 px-8 pb-16">{{ $slot }}</main>
 
-    <x-footer />
+        <x-footer />
+    </div>
 </body>
 </html>

@@ -44,12 +44,16 @@
     opacity 900ms cubic-bezier(0.16, 1, 0.3, 1),
     transform 900ms cubic-bezier(0.16, 1, 0.3, 1);
 }
+
+/*
+ * The glow is painted soft rather than blurred live, as Safari locks
+ * up for seconds on blurs this large. The stops trace what a
+ * 120px blur gave, so each one spills past its blob.
+ */
 .blob > i {
-  display: block;
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  filter: blur(120px);
+  position: absolute;
+  inset: -240px;
+  opacity: 0.85;
   will-change: transform;
 }
 
@@ -60,7 +64,17 @@
   right: -180px;
 }
 .blob-1 > i {
-  background: rgba(48, 52, 127, 0.15);
+  background: radial-gradient(
+    closest-side,
+    rgba(48, 52, 127, 0.146) 0%,
+    rgba(48, 52, 127, 0.142) 15%,
+    rgba(48, 52, 127, 0.127) 30%,
+    rgba(48, 52, 127, 0.097) 45%,
+    rgba(48, 52, 127, 0.057) 60%,
+    rgba(48, 52, 127, 0.024) 75%,
+    rgba(48, 52, 127, 0.007) 90%,
+    rgba(48, 52, 127, 0) 100%
+  );
   animation: drift-1 28s ease-in-out infinite;
 }
 
@@ -71,12 +85,23 @@
   left: -160px;
 }
 .blob-2 > i {
-  background: rgba(60, 20, 100, 0.10);
+  background: radial-gradient(
+    closest-side,
+    rgba(60, 20, 100, 0.09) 0%,
+    rgba(60, 20, 100, 0.086) 15%,
+    rgba(60, 20, 100, 0.072) 30%,
+    rgba(60, 20, 100, 0.051) 45%,
+    rgba(60, 20, 100, 0.029) 60%,
+    rgba(60, 20, 100, 0.012) 75%,
+    rgba(60, 20, 100, 0.004) 90%,
+    rgba(60, 20, 100, 0) 100%
+  );
   animation: drift-2 34s ease-in-out infinite;
 }
 
-/* The product lights, dark until the work is on stage. */
+/* The product lights, dark until the work is on stage. They sit below everything on the page. */
 .blob-product {
+  z-index: -1;
   opacity: 0;
 }
 
@@ -85,11 +110,21 @@
   width: 660px;
   height: 660px;
   top: 50%;
-  left: 28%;
+  left: 50%;
   margin: -330px 0 0 -330px;
 }
 .blob-humm > i {
-  background: radial-gradient(circle at 50% 45%, rgba(139, 124, 240, 0.38), rgba(224, 138, 95, 0.16) 70%);
+  background: radial-gradient(
+    closest-side,
+    rgba(160, 127, 205, 0.279) 0%,
+    rgba(162, 128, 201, 0.264) 15%,
+    rgba(169, 129, 190, 0.22) 30%,
+    rgba(177, 130, 176, 0.155) 45%,
+    rgba(184, 131, 163, 0.085) 60%,
+    rgba(190, 132, 152, 0.034) 75%,
+    rgba(195, 133, 144, 0.009) 90%,
+    rgba(195, 133, 144, 0) 100%
+  );
   animation: drift-3 24s ease-in-out infinite;
 }
 
@@ -97,24 +132,44 @@
   width: 740px;
   height: 740px;
   top: 50%;
-  left: 66%;
+  left: 50%;
   margin: -370px 0 0 -370px;
 }
 .blob-devkeepr > i {
-  background: radial-gradient(circle at 50% 45%, rgba(56, 189, 248, 0.28), rgba(14, 116, 165, 0.12) 70%);
+  background: radial-gradient(
+    closest-side,
+    rgba(47, 173, 230, 0.215) 0%,
+    rgba(45, 171, 227, 0.205) 15%,
+    rgba(42, 164, 220, 0.175) 30%,
+    rgba(37, 156, 211, 0.127) 45%,
+    rgba(33, 149, 203, 0.072) 60%,
+    rgba(30, 143, 196, 0.029) 75%,
+    rgba(27, 139, 191, 0.008) 90%,
+    rgba(27, 139, 191, 0) 100%
+  );
   animation: drift-4 30s ease-in-out infinite;
 }
 
-/* The game sits below the products, so its light rises from the bottom of the room. */
+/* The game's panel is wide and low, so its light is too. */
 .blob-grand-crank-auto {
   width: 760px;
   height: 560px;
-  bottom: -300px;
+  top: 50%;
   left: 50%;
-  margin-left: -380px;
+  margin: -280px 0 0 -380px;
 }
 .blob-grand-crank-auto > i {
-  background: radial-gradient(circle at 50% 45%, rgba(255, 197, 0, 0.26), rgba(245, 158, 11, 0.1) 70%);
+  background: radial-gradient(
+    closest-side,
+    rgba(253, 188, 2, 0.186) 0%,
+    rgba(252, 187, 3, 0.175) 15%,
+    rgba(252, 184, 4, 0.144) 30%,
+    rgba(251, 180, 5, 0.1) 45%,
+    rgba(250, 177, 6, 0.054) 60%,
+    rgba(249, 174, 7, 0.022) 75%,
+    rgba(249, 172, 7, 0.006) 90%,
+    rgba(249, 172, 7, 0) 100%
+  );
   animation: drift-3 26s ease-in-out infinite;
 }
 
@@ -124,6 +179,11 @@
 .work-open .blob-humm { opacity: 0.5; }
 .work-open .blob-devkeepr { opacity: 0.45; }
 .work-open .blob-grand-crank-auto { opacity: 0.3; }
+
+/* The product lights arrive with the stage, so they need a dark start to come up from. */
+@starting-style {
+  .work-open .blob-product { opacity: 0; }
+}
 
 /* Looking at one product dims the room and lights it in that product's color. */
 body[data-focus] .blob-1 { opacity: 0.15; }

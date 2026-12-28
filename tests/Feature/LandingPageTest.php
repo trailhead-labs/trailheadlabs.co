@@ -117,6 +117,18 @@ class LandingPageTest extends TestCase
             ->assertSee("focus = 'grand-crank-auto'", false);
     }
 
+    public function test_each_product_light_sits_with_its_own_card(): void
+    {
+        $this->get('/')->assertSeeInOrder([
+            'blob-humm',
+            'href="https://hummtuned.app"',
+            'blob-devkeepr',
+            'href="https://devkeepr.app"',
+            'blob-grand-crank-auto',
+            'href="'.route('trailer').'"',
+        ], false);
+    }
+
     public function test_public_assets_carry_a_cache_busting_stamp(): void
     {
         $this->get('/')
