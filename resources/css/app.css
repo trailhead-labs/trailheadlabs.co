@@ -173,12 +173,35 @@
   animation: drift-3 26s ease-in-out infinite;
 }
 
+.blob-supernative-desktop {
+  width: 760px;
+  height: 560px;
+  top: 50%;
+  left: 50%;
+  margin: -280px 0 0 -380px;
+}
+.blob-supernative-desktop > i {
+  background: radial-gradient(
+    closest-side,
+    rgba(45, 212, 191, 0.186) 0%,
+    rgba(44, 209, 188, 0.175) 15%,
+    rgba(39, 200, 181, 0.144) 30%,
+    rgba(34, 187, 171, 0.1) 45%,
+    rgba(28, 175, 160, 0.054) 60%,
+    rgba(23, 162, 150, 0.022) 75%,
+    rgba(17, 150, 140, 0.006) 90%,
+    rgba(17, 150, 140, 0) 100%
+  );
+  animation: drift-4 28s ease-in-out infinite;
+}
+
 /* Opening the work pulls the house lights down and brings the products up. */
 .work-open .blob-1 { opacity: 0.4; }
 .work-open .blob-2 { opacity: 0.3; }
 .work-open .blob-humm { opacity: 0.5; }
 .work-open .blob-devkeepr { opacity: 0.45; }
 .work-open .blob-grand-crank-auto { opacity: 0.3; }
+.work-open .blob-supernative-desktop { opacity: 0.3; }
 
 /* The product lights arrive with the stage, so they need a dark start to come up from. */
 @starting-style {
@@ -191,7 +214,8 @@ body[data-focus] .blob-product { opacity: 0.08; }
 
 body[data-focus="humm"] .blob-humm,
 body[data-focus="devkeepr"] .blob-devkeepr,
-body[data-focus="grand-crank-auto"] .blob-grand-crank-auto { opacity: 1; transform: scale(1.12); }
+body[data-focus="grand-crank-auto"] .blob-grand-crank-auto,
+body[data-focus="supernative-desktop"] .blob-supernative-desktop { opacity: 1; transform: scale(1.12); }
 
 /*
  * Layers animate on the display flip Alpine performs, so every

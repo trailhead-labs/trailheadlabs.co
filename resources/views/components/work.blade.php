@@ -93,7 +93,50 @@
             </x-slot:shot>
         </x-work-card>
 
-        <h2 class="rise mt-14 text-xs tracking-[0.2em] text-white/30 uppercase" style="--d: 170ms">Our own products</h2>
+        <x-work-card
+            name="supernative-desktop"
+            href="https://nativephp.com/docs/desktop/3"
+            title="SuperNative Desktop"
+            accent="#2dd4bf"
+            copy-width="max-w-md"
+            wide
+            class="mt-4"
+            style="--d: 170ms"
+        >
+            <x-slot:eyebrow>
+                <div class="flex h-5 items-center">
+                    <span class="text-[0.6875rem] font-medium tracking-[0.18em] text-[color:var(--accent)]/80 uppercase">
+                        macOS, Windows &amp; Linux
+                    </span>
+                </div>
+            </x-slot:eyebrow>
+
+            <p>
+                NativePHP Desktop, rewritten from scratch without Electron. Laravel runs inside the app, and the
+                operating system draws the interface with its own controls.
+            </p>
+            <p class="text-white/70">One codebase, truly native on all three.</p>
+            <p>We are building it for NativePHP, as the next major version of their desktop framework.</p>
+            <p class="flex items-center gap-2 pt-5 text-[color:var(--accent)]/80 transition-colors duration-200 group-hover:text-[color:var(--accent)]">
+                <svg class="h-3 w-3" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 10l6-6M5 4h5v5" />
+                </svg>
+                Read the preview docs
+            </p>
+
+            <x-slot:shot>
+                <img
+                    src="{{ url()->version('/work/supernative-desktop.webp') }}"
+                    alt="A design tool built with SuperNative Desktop, with a list of layers, an artboard and an inspector full of Mac controls"
+                    width="1156"
+                    height="723"
+                    loading="lazy"
+                    class="block w-[460px] max-w-full transition-transform duration-500 ease-out group-hover:-translate-y-1"
+                />
+            </x-slot:shot>
+        </x-work-card>
+
+        <h2 class="rise mt-14 text-xs tracking-[0.2em] text-white/30 uppercase" style="--d: 240ms">Our own products</h2>
 
         <div class="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-12">
             <x-work-card
@@ -104,13 +147,13 @@
                 copy-width="max-w-[22rem]"
                 centered
                 class="lg:col-span-5"
-                style="--d: 240ms"
+                style="--d: 300ms"
             >
                 <x-slot:eyebrow>
                     <div class="flex items-center gap-2.5">
                         <svg class="h-5 w-5 -rotate-90" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                             <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5" class="text-white/8" />
-                            <circle cx="12" cy="12" r="9" stroke="url(#humm-arc)" stroke-width="1.5" stroke-linecap="round" class="arc-sweep" style="--d:490ms" />
+                            <circle cx="12" cy="12" r="9" stroke="url(#humm-arc)" stroke-width="1.5" stroke-linecap="round" class="arc-sweep" style="--d:550ms" />
                             <defs>
                                 <linearGradient id="humm-arc" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
                                     <stop stop-color="#8b7cf0" />
@@ -147,7 +190,7 @@
                 title="Devkeepr"
                 accent="#38bdf8"
                 class="lg:col-span-7"
-                style="--d: 300ms"
+                style="--d: 360ms"
             >
                 <x-slot:eyebrow>
                     <!-- Matches the height of Humm's dial glyph so both cards share a baseline. -->
@@ -177,7 +220,7 @@
             </x-work-card>
         </div>
 
-        <p class="rise mt-6 text-sm text-white/25" style="--d: 360ms">
+        <p class="rise mt-6 text-sm text-white/25" style="--d: 420ms">
             Writing and open source at
             <a
                 href="https://leuver.ink"

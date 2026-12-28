@@ -40,13 +40,26 @@ class LandingPageTest extends TestCase
     public function test_it_shows_grand_crank_auto_as_coming_soon(): void
     {
         $this->get('/')
-            ->assertSeeInOrder(['Coming soon', 'Grand Crank Auto', 'Our own products', 'Humm', 'Devkeepr'])
+            ->assertSeeInOrder(['Coming soon', 'Grand Crank Auto', 'SuperNative Desktop', 'Our own products', 'Humm', 'Devkeepr'])
             ->assertSeeInOrder([
                 'An untouched countryside, teeming with life',
                 'Until you came along',
                 'A 1-bit, top-down open world, crank-powered crime sandbox.',
             ])
             ->assertSee('Watch the trailer');
+    }
+
+    public function test_it_shows_supernative_desktop_as_work_for_nativephp(): void
+    {
+        $this->get('/')
+            ->assertSeeInOrder([
+                'macOS, Windows &amp; Linux',
+                'SuperNative Desktop',
+                'rewritten from scratch without Electron',
+                'One codebase, truly native on all three.',
+                'We are building it for NativePHP',
+                'Read the preview docs',
+            ], false);
     }
 
     public function test_the_home_banner_and_the_game_card_both_link_to_the_trailer(): void
@@ -114,7 +127,9 @@ class LandingPageTest extends TestCase
             ->assertSee("focus = 'humm'", false)
             ->assertSee("focus = 'devkeepr'", false)
             ->assertSee('blob-grand-crank-auto')
-            ->assertSee("focus = 'grand-crank-auto'", false);
+            ->assertSee("focus = 'grand-crank-auto'", false)
+            ->assertSee('blob-supernative-desktop')
+            ->assertSee("focus = 'supernative-desktop'", false);
     }
 
     public function test_each_product_light_sits_with_its_own_card(): void
@@ -122,6 +137,8 @@ class LandingPageTest extends TestCase
         $this->get('/')->assertSeeInOrder([
             'blob-grand-crank-auto',
             'href="'.route('trailer').'"',
+            'blob-supernative-desktop',
+            'href="https://nativephp.com/docs/desktop/3"',
             'blob-humm',
             'href="https://hummtuned.app"',
             'blob-devkeepr',
@@ -136,6 +153,7 @@ class LandingPageTest extends TestCase
             ->assertSee('/work/humm.webp?v=', false)
             ->assertSee('/work/devkeepr.webp?v=', false)
             ->assertSee('/work/grand-crank-auto.png?v=', false)
+            ->assertSee('/work/supernative-desktop.webp?v=', false)
             ->assertSee('/work/grand-crank-auto.mp4?v=', false);
     }
 
