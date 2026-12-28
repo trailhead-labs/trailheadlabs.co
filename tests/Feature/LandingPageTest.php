@@ -40,7 +40,7 @@ class LandingPageTest extends TestCase
     public function test_it_shows_grand_crank_auto_as_coming_soon(): void
     {
         $this->get('/')
-            ->assertSeeInOrder(['Coming soon', 'Grand Crank Auto'])
+            ->assertSeeInOrder(['Coming soon', 'Grand Crank Auto', 'Our own products', 'Humm', 'Devkeepr'])
             ->assertSeeInOrder([
                 'An untouched countryside, teeming with life',
                 'Until you came along',
@@ -120,12 +120,12 @@ class LandingPageTest extends TestCase
     public function test_each_product_light_sits_with_its_own_card(): void
     {
         $this->get('/')->assertSeeInOrder([
+            'blob-grand-crank-auto',
+            'href="'.route('trailer').'"',
             'blob-humm',
             'href="https://hummtuned.app"',
             'blob-devkeepr',
             'href="https://devkeepr.app"',
-            'blob-grand-crank-auto',
-            'href="'.route('trailer').'"',
         ], false);
     }
 
